@@ -1,6 +1,9 @@
 name: Focused audit tests
 
 on:
+  push:
+    branches:
+      - fix/audit-hardening-v0.2.22
   pull_request:
     paths:
       - "lib/**"
