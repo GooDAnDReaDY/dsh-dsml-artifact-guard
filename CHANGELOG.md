@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **Request trust validation**: reject hostnames that merely resemble loopback or RFC1918 prefixes, and correctly parse bracketed IPv6 Host headers.
+- **Stream sanitization**: preserve multiline inline-code samples and code-fence tails, remove orphan DSML closers after balancing, and exclude cancelled streams from completed-session telemetry.
+- **Updater correctness**: recognize the Desktop profile subcommand and compare large numeric SemVer prerelease identifiers without precision loss.
+
+### Additional audit fixes
+- **Reasoning stream boundaries**: retain fragmented `<think ...>` opening tags across larger attributes and empty text deltas instead of flushing them into the visible answer.
+- **Markdown code spans and fences**: match inline backtick delimiter lengths and closing fence lengths, preventing tags inside code examples from being moved or stripped.
+- **Scope matching**: compare model patterns longer than the safety limit in full instead of silently truncating them and producing false positives.
+
 ## [0.2.21] - 2026-11-27
 
 ### Added
