@@ -55,7 +55,7 @@ Additionally, reasoning models (such as DeepSeek-R1 / V3) or interrupted network
 3. **Incomplete Token Recovery at Finish**: Detects and strips truncated protocol closing prefixes (`</｜DSML｜...`) when connections terminate abruptly.
 4. **Reasoning Artifact Protection (`cleanThinkArtifacts`)**: Strips orphan `</think>` tags, removes trailing reasoning markers, and heals unclosed `<think>` blocks at stream finish.
 5. **Reasoning Salvage (`salvageReasoning`)**: When the model writes its thinking into the answer text instead of the reasoning channel, moves that span into a reasoning block so the visible reply stays clean; code fences and inline code are left alone. Off by default.
-6. **Fail-Open Tag Balancing**: Tracks open and closed tags to guarantee that legitimate technical discussions containing DSML or think examples are never altered.
+6. **Fail-Open Tag Balancing**: Tracks open and closed tags so balanced DSML/think examples are preserved; closers beyond the open-tag balance are removed as orphan artifacts.
 7. **Live Telemetry & Metrics Dashboard**: Real-time in-memory counters (guarded sessions, stripped tags, last incident time, and recent events log) available directly in the native Web UI card.
 
 ---
@@ -100,7 +100,7 @@ dsh-dsml-artifact-guard:
 | Parameter | Type | Default | Description |
 |:---|:---|:---|:---|
 | `mode` | `string` | `"sanitize"` | Operation mode: `"sanitize"` (strip tags), `"audit"` (log only), or `"disabled"` |
-| `modelPattern` | `string` | `"deepseek"` | Case-insensitive RegExp matched against model IDs (e.g. `deepseek`, `deepseek-v4.*`, `deepseek/.*`) |
+| `modelPattern` | `string` | `"deepseek"` | Case-insensitive RegExp matched against model IDs (e.g. `deepseek`, `deepseek-v4.*`, `deepseek/.*`); patterns longer than 128 characters are compared in full as literal substrings |
 | `providers` | `string[]` | `[]` | Optional list of provider IDs. When empty, guards all providers |
 | `customTokens` | `string[]` | `[]` | Additional literal tokens stripped from text outside code fences and inline code (2–64 characters each, max 32 tokens), e.g. `<|im_end|>`, `[TOOL_CALLS]`, `<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | Strips orphan `</think>` tags, removes trailing reasoning markers, and heals unclosed reasoning blocks |

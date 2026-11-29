@@ -55,7 +55,7 @@
 3. **连接异常中断残缺清理**：流收到 `finish` 信号时自动剥离残缺的协议前缀（如 `</｜DSML｜...`）。
 4. **思维链标记防护 (`cleanThinkArtifacts`)**：清理孤立的 `</think>` 标签、末端思维标记，并在流中断时自动修复未闭合的思维块。
 5. **思考迁移 (`salvageReasoning`)**：模型把思考过程写进正文而不是 reasoning 通道时，将这一段搬进 reasoning 区块，正文回复保持干净；代码围栏与行内代码不动。默认关闭。
-6. **标签平衡与故障开放**：追踪开闭标签平衡，技术讨论中的合法 DSML 样例绝不被误删。
+6. **标签平衡与故障开放**：成对的 DSML/think 示例保持不变；超出开标签平衡的闭合标签作为孤立伪影删除。
 7. **实时遥测与拦截统计面板**：在 Web UI 设置卡片中直观展示已防护应答数、剥除标签数、最近拦截记录与重置操作。
 
 ---
@@ -100,7 +100,7 @@ dsh-dsml-artifact-guard:
 | 参数名 | 类型 | 默认值 | 功能说明 |
 |:---|:---|:---|:---|
 | `mode` | `string` | `"sanitize"` | 运行模式：`"sanitize"`（清洗标签）、`"audit"`（仅审计）或 `"disabled"` |
-| `modelPattern` | `string` | `"deepseek"` | 不区分大小写的模型正则匹配式（默认：`"deepseek"`） |
+| `modelPattern` | `string` | `"deepseek"` | 不区分大小写的模型正则匹配式（默认：`"deepseek"`）；超过 128 个字符的匹配式按完整字面量子串比较 |
 | `providers` | `string[]` | `[]` | 目标服务商列表。为空时防护全部服务商 |
 | `customTokens` | `string[]` | `[]` | 附加字面量标记：仅在代码块与行内代码之外移除（每个 2–64 个字符，最多 32 个），例如 `<|im_end|>`、`[TOOL_CALLS]`、`<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | 剥除游离 `</think>` 标签、末端思维标记并修复未闭合思维块 |

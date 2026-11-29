@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.22] - 2026-11-28
+
+### Fixed
+- **Request trust validation**: reject hostnames that merely resemble loopback or RFC1918 prefixes, and correctly parse bracketed IPv6 Host headers.
+- **Stream sanitization**: preserve multiline inline-code samples and code-fence tails, remove orphan DSML closers after balancing, and exclude cancelled streams from completed-session telemetry.
+- **Updater correctness**: recognize the Desktop profile subcommand and compare large numeric SemVer prerelease identifiers without precision loss.
+
+### Additional audit fixes
+- **Settings writes**: save all supported fields through the settings form's atomic `mutate()` API, and treat a Host refusal (`false`) as a failed save instead of displaying a success message.
+- **Telemetry polling**: ignore stale in-flight reads after a reset and suppress new polls until the reset finishes, preventing old counters from reappearing.
+- **Updater timeout handling**: keep the install lock until the child process closes after a timeout; send a force-kill if graceful termination does not finish within the grace period.
+- **SemVer core components**: compare major, minor, and patch as exact decimal strings, avoiding precision loss for large numeric components.
+- **Reasoning stream boundaries**: retain fragmented `<think ...>` opening tags across larger attributes and empty text deltas instead of flushing them into the visible answer.
+- **Markdown code spans and fences**: match inline backtick delimiter lengths and closing fence lengths, preventing tags inside code examples from being moved or stripped.
+- **Scope matching**: compare model patterns longer than the safety limit in full instead of silently truncating them and producing false positives.
+
+### Changed
+- **Deliberate behavior changes**: extra DSML closers beyond the open-tag balance are now removed (fail-open is narrowed only for unbalanced clusters), and long `modelPattern` values are compared in full as literal substrings. Ported from community PR #3, thanks @free6589.
+
 ## [0.2.21] - 2026-11-27
 
 ### Added
