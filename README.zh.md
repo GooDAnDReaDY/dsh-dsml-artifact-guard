@@ -104,7 +104,7 @@ dsh-dsml-artifact-guard:
 | `providers` | `string[]` | `[]` | 目标服务商列表。为空时防护全部服务商 |
 | `customTokens` | `string[]` | `[]` | 附加字面量标记：仅在代码块与行内代码之外移除（每个 2–64 个字符，最多 32 个），例如 `<|im_end|>`、`[TOOL_CALLS]`、`<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | 剥除游离 `</think>` 标签、末端思维标记并修复未闭合思维块 |
-| `salvageReasoning` | `boolean` | `false` | 模型把思考写进正文时，将这段内容迁到 reasoning 通道，正文不再夹杂推理；代码围栏与行内代码内的内容原样保留。默认关闭 |
+| `salvageReasoning` | `boolean` | `false` | 模型把带标签（`<think>`）或无标签的英文思考叙述写进非拉丁对话正文时，将其迁到 reasoning 通道；代码围栏、行内代码、Markdown 与错误提示原样保留。默认关闭 |
 | `showTelemetry` | `boolean` | `true` | 是否在设置卡片中显示活动与遥测仪表盘 |
 | `providerId` | `string` | `undefined` | *(已弃用)* 目标服务商标识符；保留用于向后兼容 |
 | `modelId` | `string` | `undefined` | *(已弃用)* 目标模型标识符；保留用于向后兼容 |

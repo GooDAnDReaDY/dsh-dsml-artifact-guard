@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-dsml-artifact-guard",
-  "version": "0.2.22",
+  "version": "0.2.23",
   "description": "Sanitizes leaked DeepSeek DSML closing tags and reasoning artifacts from model text streams",
   "type": "module",
   "main": "lib/index.js",
@@ -36,7 +36,7 @@
     "media/visual-verification.png"
   ],
   "scripts": {
-    "check": "node --check lib/index.js lib/client.js lib/telemetry.js lib/updater.js lib/request-trust.js && node scripts/lint.js && npm run lint",
+    "check": "node --check lib/index.js lib/naked-reasoning.js lib/client.js lib/telemetry.js lib/updater.js lib/request-trust.js && node scripts/lint.js && npm run lint",
     "lint": "eslint lib scripts test",
     "test": "node --test"
   },

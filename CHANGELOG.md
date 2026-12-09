@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [0.2.23] - 2026-12-09
+
+### Added
+- **Unmarked ("naked") reasoning salvage (`lib/naked-reasoning.js`)**: when `salvageReasoning` is enabled on non-Latin conversations (CJK, Cyrillic, Kana, Hangul, Arabic), detects unstructured English internal-monologue blocks leaked into `delta.content` without reasoning tags and moves them to the reasoning channel (`type: 'naked-reasoning'`). Protects genuine replies, Markdown structure, JSON payloads, error banners, short factual answers, auxiliary (`purpose`) requests, and streams with native upstream reasoning deltas (#115).
+
+### Fixed
+- **Non-negative, collision-free block indices in `salvageReasoningChannel`**: replaced negative synthetic indices (`-1, -2`)—which caused `AssistantStreamAccumulator` in DSH core to reject chunks—with a monotonic non-negative index allocator that preserves untouched streams verbatim and safely remaps colliding subsequent upstream block indices (#115).
+
 ## [0.2.22] - 2026-11-28
 
 ### Fixed

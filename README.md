@@ -104,7 +104,7 @@ dsh-dsml-artifact-guard:
 | `providers` | `string[]` | `[]` | Optional list of provider IDs. When empty, guards all providers |
 | `customTokens` | `string[]` | `[]` | Additional literal tokens stripped from text outside code fences and inline code (2–64 characters each, max 32 tokens), e.g. `<|im_end|>`, `[TOOL_CALLS]`, `<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | Strips orphan `</think>` tags, removes trailing reasoning markers, and heals unclosed reasoning blocks |
-| `salvageReasoning` | `boolean` | `false` | Move leaked reasoning spans out of the answer channel into a reasoning block (default: `false`); spans inside code fences and inline code are left untouched |
+| `salvageReasoning` | `boolean` | `false` | Move leaked tagged (`<think>`) or unmarked English reasoning narration in non-Latin chats out of the answer channel into a reasoning block (default: `false`); code fences, inline code, structured Markdown and error notices are left untouched |
 | `showTelemetry` | `boolean` | `true` | Controls visibility of the Activity & Telemetry dashboard in the settings card |
 | `providerId` | `string` | `undefined` | *(Deprecated)* Legacy exact provider identifier; maintained for backward compatibility |
 | `modelId` | `string` | `undefined` | *(Deprecated)* Legacy exact model identifier; maintained for backward compatibility |

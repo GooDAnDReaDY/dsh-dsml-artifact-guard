@@ -104,7 +104,7 @@ dsh-dsml-artifact-guard:
 | `providers` | `string[]` | `[]` | Список разрешённых ID провайдеров. Если пуст — фильтруются все провайдеры |
 | `customTokens` | `string[]` | `[]` | Дополнительные литеральные маркеры, удаляемые вне code fence и inline code (2–64 символа, максимум 32 шт.), например `<|im_end|>`, `[TOOL_CALLS]`, `<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | Очистка сиротливых `</think>`, концевых маркеров reasoning и починка незакрытых блоков |
-| `salvageReasoning` | `boolean` | `false` | Переносит утёкшие рассуждения из канала ответа в блок reasoning; содержимое code fence и inline code не затрагивается. По умолчанию выключено |
+| `salvageReasoning` | `boolean` | `false` | Переносит утёкшие тегированные (`<think>`) и голые англоязычные рассуждения в нелатинских диалогах из канала ответа в блок reasoning; code fence, inline code, Markdown и сообщения об ошибках не затрагиваются. По умолчанию выключено |
 | `showTelemetry` | `boolean` | `true` | Отображение дашборда Activity & Telemetry в карточке настроек |
 | `providerId` | `string` | `undefined` | *(Устарело)* Идентификатор целевого провайдера; сохранено для обратной совместимости |
 | `modelId` | `string` | `undefined` | *(Устарело)* Идентификатор целевой модели; сохранено для обратной совместимости |
