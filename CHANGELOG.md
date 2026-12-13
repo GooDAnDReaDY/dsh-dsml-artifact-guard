@@ -1,3 +1,10 @@
+## [0.2.24] - 2026-12-13
+
+- Fix: на 0.3.0-rc.1 проверка доверия больше не отсекает локальные `GET`/`HEAD` без `Sec-Fetch-Site` (curl, systemd-пробы, скрипты): headerless-read с loopback допускается, удалённый вызов по-прежнему отклоняется (Fixes: #117).
+- Fix: основной путь доверия использует гейт ядра, который реально есть — `requestRejection` (0.2.x) или `isTrustedRequest` (0.3.x) (Fixes: #117).
+- Docs: `docs/design/DESIGN.md` — зафиксированы лимиты `lib/index.js` 1050 и `lib/client.js` 600 с условием пересмотра (Fixes: #118).
+- Tests: `test/request-trust-reads.test.mjs`, `test/size-guard.test.mjs`.
+
 # Changelog
 
 All notable changes to the `@goodandready/dsh-dsml-artifact-guard` plugin are documented in this file.
