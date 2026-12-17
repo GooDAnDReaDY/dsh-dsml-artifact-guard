@@ -75,7 +75,7 @@ Restart your DeepSeek Harness instance.
 ## Requirements
 
 - Node.js 20 or newer.
-- DeepSeek Harness `>=0.1.7` with the synchronous `llm/stream` hook and SettingsForms support.
+- DeepSeek Harness `>=0.1.7 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0` with the synchronous `llm/stream` hook and SettingsForms support.
 
 ---
 

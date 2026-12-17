@@ -1,10 +1,3 @@
-## [0.2.24] - 2026-12-13
-
-- Fix: на 0.3.0-rc.1 проверка доверия больше не отсекает локальные `GET`/`HEAD` без `Sec-Fetch-Site` (curl, systemd-пробы, скрипты): headerless-read с loopback допускается, удалённый вызов по-прежнему отклоняется (Fixes: #117).
-- Fix: основной путь доверия использует гейт ядра, который реально есть — `requestRejection` (0.2.x) или `isTrustedRequest` (0.3.x) (Fixes: #117).
-- Docs: `docs/design/DESIGN.md` — зафиксированы лимиты `lib/index.js` 1050 и `lib/client.js` 600 с условием пересмотра (Fixes: #118).
-- Tests: `test/request-trust-reads.test.mjs`, `test/size-guard.test.mjs`.
-
 # Changelog
 
 All notable changes to the `@goodandready/dsh-dsml-artifact-guard` plugin are documented in this file.
@@ -13,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+
+## [0.2.26] - 2026-12-17
+
+### Fixed
+- **Tag-aware stream cut**: `safeCutIndex` cuts at the start of an unclosed tag instead of the last `<`, preserving balanced DSML pairs whose opening tag contains `<` in an attribute across the KEEP boundary (#124).
+- **Extra DSML closers**: partial clusters now remove separator whitespace together with orphan closers (#125).
+- **Quality gates**: `npm run check` validates every `lib/*.js` file via `scripts/check-syntax.js`, requires the current version in every tracked project doc, and ESLint covers `test/**/*.mjs`; the volatile-field test includes `showTelemetry` (#122, #123, #128).
+- **Documentation sync**: `DESIGN.md`, `AGENTS.md`, `index.md`, `README.md`/`README.ru.md`/`README.zh.md` (declared `engines.dsh` range) and `CHANGELOG.md` aligned with the 0.2.26 baseline (#122, #126, #127).
+
+### Tests
+- Regression tests for the KEEP-boundary tag split, extra-closer whitespace, per-file syntax gate, and version/ESLint coverage.
+
+## [0.2.25] - 2026-12-14
+
+- Fix: `engines.dsh` теперь явно принимает 0.3 prerelease-line; на DSH 0.3.0-rc.2 диапазон больше не отклоняется.
+
+## [0.2.24] - 2026-12-13
+
+- Fix: на 0.3.0-rc.1 проверка доверия больше не отсекает локальные `GET`/`HEAD` без `Sec-Fetch-Site` (curl, systemd-пробы, скрипты): headerless-read с loopback допускается, удалённый вызов по-прежнему отклоняется (Fixes: #117).
+- Fix: основной путь доверия использует гейт ядра, который реально есть — `requestRejection` (0.2.x) или `isTrustedRequest` (0.3.x) (Fixes: #117).
+- Docs: `docs/design/DESIGN.md` — зафиксированы лимиты `lib/index.js` 1050 и `lib/client.js` 600 с условием пересмотра (Fixes: #118).
+- Tests: `test/request-trust-reads.test.mjs`, `test/size-guard.test.mjs`.
 
 ## [0.2.23] - 2026-12-09
 
