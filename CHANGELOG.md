@@ -1,4 +1,8 @@
 # Changelog
+## [0.2.27] (2026-12-19)
+
+- DSH 0.3 Desktop (#133): telemetry and updater routes honor the admitted owner Peer from DSH 0.3 WebServer for shell-forwarded requests; legacy guards remain.
+
 
 All notable changes to the `@goodandready/dsh-dsml-artifact-guard` plugin are documented in this file.
 
