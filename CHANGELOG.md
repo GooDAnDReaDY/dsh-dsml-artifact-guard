@@ -1,3 +1,15 @@
+## [0.2.29] - 2026-12-26
+
+### Changed
+- Declarative metadata-driven settings form refactor in `lib/client.js` (#138): compact text/select/checkbox helpers, preserved DOM ids/htmlFor/theme tokens, line count reduced from 593 to 429 (<510 target).
+
+### Added
+- Quick preset profiles in settings card (#165): Conservative, Proxy Strict, Audit Only — update local `draft` only, show unsaved-changes status, require explicit Save Settings.
+- ARIA live regions for loading/success/status (`role="status"`, `aria-live="polite"`) and error/rejection/unavailable banners (`role="alert"`, `aria-live="assertive"`) (#159); automated EN/ZH key, placeholder and `tt()` parity tests.
+
+### Tests
+- Client locale parity, rendered aria-live roles, and profile-fill/no-auto-save regressions.
+
 ## [0.2.28] - 2026-12-24
 
 ### Added
