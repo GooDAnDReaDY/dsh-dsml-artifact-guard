@@ -108,6 +108,8 @@ dsh-dsml-artifact-guard:
 | `excludePurposes` | `string[]` | `[]` | 按 `o.purpose` 零缓冲跳过请求（如 compaction、session-title），并计入 auxiliarySessions |
 | `rules` | `object[]` | `[]` | 按 provider/model 首个匹配覆盖（`mode`、`cleanThinkArtifacts`、`salvageReasoning`、标记）；全局 disabled 始终优先 |
 | `maxHoldMs` | `number` | `0` | 防卡顿：空闲超时后安全释放已缓冲文本（0 禁用定时器） |
+| `redactTelemetrySamples` | `boolean` | `false` | 将最近事件样本替换为 `[redacted len=N]` |
+| `persistTelemetry` | `boolean` | `false` | 在 DSH 配置目录原子持久化聚合遥测（不保存 recent 样本） |
 | `suppressEmptyCleanedBlocks` | `boolean` | `false` | 存在 reasoning/tool-call 块时，抑制清洗后为空的文本块并计入 empty-after-sanitize |
 | `cleanThinkArtifacts` | `boolean` | `false` | 剥除游离 `</think>` 标签、末端思维标记并修复未闭合思维块 |
 | `sanitizeReasoningStream` | `boolean` | `false` | 同时清洗 `reasoning-delta` 与 `reasoning` block-end，使用独立的围栏/标签状态 |

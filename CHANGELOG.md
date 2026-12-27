@@ -1,3 +1,17 @@
+## [0.2.35] - 2026-12-27
+
+### Added
+- Updater engine compatibility: `satisfiesDshRange`, host DSH detection, `hostDshVersion`/`latestEnginesDsh`/`engineCompatible` in `/update`, 409 block on incompatible install and disabled UI action (#148).
+- Validated rollback: `rollbackVersion` selection, POST `{action:'rollback',targetVersion}`, strict SemVer/registry/older/engine checks under install lock, UI two-step confirm (#158).
+- Telemetry `byTarget` LRU (50), `redactTelemetrySamples`, aggregate-only atomic `persistTelemetry` with debounce/flush and Reset cleanup (#141).
+- Copy diagnostics snapshot JSON with private-by-default fields and optional provider/model details (#152).
+
+### Fixed
+- Audit follow-up: rollback UI stays available when the latest update is engine-incompatible; diagnostics customTokensCount counts active valid tokens; doc size facts synced.
+
+### Tests
+- Added `test/r5-features.test.js`.
+
 ## [0.2.34] - 2026-12-27
 
 ### Added

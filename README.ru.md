@@ -108,6 +108,8 @@ dsh-dsml-artifact-guard:
 | `excludePurposes` | `string[]` | `[]` | Пропуск запросов с указанным `o.purpose` (например compaction, session-title) без буферизации; учитываются как auxiliarySessions |
 | `rules` | `object[]` | `[]` | First-match overrides по provider/model (`mode`, `cleanThinkArtifacts`, `salvageReasoning`, токены); глобальный disabled всегда приоритетен |
 | `maxHoldMs` | `number` | `0` | Anti-stall: безопасный сброс удержанного текста по таймауту молчания (0 отключает) |
+| `redactTelemetrySamples` | `boolean` | `false` | Заменять текст recent-сэмплов на `[redacted len=N]` |
+| `persistTelemetry` | `boolean` | `false` | Атомарно сохранять агрегаты телеметрии (без recent-сэмплов) в профиле DSH |
 | `suppressEmptyCleanedBlocks` | `boolean` | `false` | Подавлять text-блок, ставший пустым после очистки, при наличии reasoning/tool-call блоков |
 | `cleanThinkArtifacts` | `boolean` | `false` | Очистка сиротливых `</think>`, концевых маркеров reasoning и починка незакрытых блоков |
 | `sanitizeReasoningStream` | `boolean` | `false` | Дополнительно очищать `reasoning-delta` и `reasoning` block-end с изолированным состоянием fence/тегов |
