@@ -1,3 +1,22 @@
+## [0.2.31] - 2026-12-27
+
+### Added
+- `salvageReasoning` granular modes `off` / `tags` / `all` with backward-compatible `false` / `true` parsing; UI select in EN/ZH (#139).
+- `customTokens` incomplete-prefix hold across chunk cuts and deterministic broken-prefix cleanup at block/stream end (#139).
+- Extended reasoning delimiters: `<thought>`, `◁think▷`, `[THINK]`, with family-matched closers and explicit English `Thinking Process:` / `Chain of Thought:` detection (#155).
+- Tilde code fences (`~~~`) across sanitizer, custom token and reasoning salvage; cross-character fences never close each other (#160).
+- Duplicate consecutive `<think>` collapse and telemetry burst coalescing with exact counters (#166).
+
+### Changed
+- Moved `salvageReasoningChannel` into `lib/reasoning-salvage.js`; `lib/index.js` remains below the 1050-line contract.
+- Telemetry recent events now carry `count` and coalesce same-type bursts within 2 seconds.
+
+### Fixed
+- Audit follow-up: explicit English `Thinking Process:` blocks split at `Final Answer:` / `Answer:` into reasoning and text blocks through the channel salvage allocator; `activeDelimiter` resets on block start.
+
+### Tests
+- Added `test/r1-features.test.js` for modes, token prefix holding, tilde fences, delimiter families, English explicit reasoning, duplicate think and telemetry coalescing.
+
 ## [0.2.30] - 2026-12-27
 
 ### Compatibility

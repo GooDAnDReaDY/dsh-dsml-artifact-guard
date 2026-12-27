@@ -54,7 +54,7 @@ Additionally, reasoning models (such as DeepSeek-R1 / V3) or interrupted network
 2. **Chunk Boundary Buffer**: Uses a 96-byte sliding window to reliably intercept closing tags fragmented across network packet boundaries.
 3. **Incomplete Token Recovery at Finish**: Detects and strips truncated protocol closing prefixes (`</｜DSML｜...`) when connections terminate abruptly.
 4. **Reasoning Artifact Protection (`cleanThinkArtifacts`)**: Strips orphan `</think>` tags, removes trailing reasoning markers, and heals unclosed `<think>` blocks at stream finish.
-5. **Reasoning Salvage (`salvageReasoning`)**: When the model writes its thinking into the answer text instead of the reasoning channel, moves that span into a reasoning block so the visible reply stays clean; code fences and inline code are left alone. Off by default.
+5. **Reasoning Salvage (`salvageReasoning`)**: Supports modes `off` (default), `tags` (tagged `<think>`, `<thought>`, `◁think▷`, `[THINK]`) and `all` (also unmarked English narration and explicit `Thinking Process:` sections); moves leaked reasoning into a reasoning block while backtick/tilde code fences and inline code stay untouched. Boolean `false`/`true` remain compatible.
 6. **Fail-Open Tag Balancing**: Tracks open and closed tags so balanced DSML/think examples are preserved; closers beyond the open-tag balance are removed as orphan artifacts.
 7. **Live Telemetry & Metrics Dashboard**: Real-time in-memory counters (guarded sessions, stripped tags, last incident time, and recent events log) available directly in the native Web UI card.
 
@@ -91,7 +91,7 @@ dsh-dsml-artifact-guard:
   providers: []
   customTokens: []
   cleanThinkArtifacts: false
-  salvageReasoning: false
+  salvageReasoning: 'off'
   showTelemetry: true
 ```
 
@@ -104,7 +104,7 @@ dsh-dsml-artifact-guard:
 | `providers` | `string[]` | `[]` | Optional list of provider IDs. When empty, guards all providers |
 | `customTokens` | `string[]` | `[]` | Additional literal tokens stripped from text outside code fences and inline code (2–64 characters each, max 32 tokens), e.g. `<|im_end|>`, `[TOOL_CALLS]`, `<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | Strips orphan `</think>` tags, removes trailing reasoning markers, and heals unclosed reasoning blocks |
-| `salvageReasoning` | `boolean` | `false` | Move leaked tagged (`<think>`) or unmarked English reasoning narration in non-Latin chats out of the answer channel into a reasoning block (default: `false`); code fences, inline code, structured Markdown and error notices are left untouched |
+| `salvageReasoning` | `boolean \| 'off' \| 'tags' \| 'all'` | `false` (`off`) | Move leaked reasoning out of the answer channel into a reasoning block: `tags` = tagged `<think>`/`<thought>`/`◁think▷`/`[THINK]`; `all` = tagged + unmarked heuristics + explicit English `Thinking Process:` sections; `false`/`true` remain compatible; code fences (backtick and `~~~`), inline code, structured Markdown and error notices stay untouched |
 | `showTelemetry` | `boolean` | `true` | Controls visibility of the Activity & Telemetry dashboard in the settings card |
 | `providerId` | `string` | `undefined` | *(Deprecated)* Legacy exact provider identifier; maintained for backward compatibility |
 | `modelId` | `string` | `undefined` | *(Deprecated)* Legacy exact model identifier; maintained for backward compatibility |
