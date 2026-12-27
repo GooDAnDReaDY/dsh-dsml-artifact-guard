@@ -104,6 +104,11 @@ dsh-dsml-artifact-guard:
 | `providers` | `string[]` | `[]` | Optional list of provider IDs. When empty, guards all providers |
 | `customTokens` | `string[]` | `[]` | Additional literal tokens stripped from text outside code fences and inline code (2–64 characters each, max 32 tokens), e.g. `<|im_end|>`, `[TOOL_CALLS]`, `<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | Strips orphan `</think>` tags, removes trailing reasoning markers, and heals unclosed reasoning blocks |
+| `sanitizeReasoningStream` | `boolean` | `false` | Also sanitize `reasoning-delta` and `reasoning` block-end using an isolated fence/tag state |
+| `cleanSpecialMarkers` | `boolean` | `false` | Strip DeepSeek template sentinels (`<｜begin▁of▁sentence｜>`, `<｜User｜>`, tool sentinels) and NUL bytes outside fences |
+| `cleanXmlToolClosers` | `boolean` | `false` | Strip orphan XML tool closers (`</tool_call>`, `</invoke>`, `</parameter>`, ...) while preserving balanced pairs and HTML |
+| `tidySeamWhitespace` | `boolean` | `true` | Normalize spaces/blank lines only at removed-artifact seams; untouched text stays byte-identical |
+| `stripAbortedDsml` | `boolean` | `false` | On abnormal finish (aborted/error/max-tokens), strip an unclosed DSML tail outside fences/inline code |
 | `salvageReasoning` | `boolean \| 'off' \| 'tags' \| 'all'` | `false` (`off`) | Move leaked reasoning out of the answer channel into a reasoning block: `tags` = tagged `<think>`/`<thought>`/`◁think▷`/`[THINK]`; `all` = tagged + unmarked heuristics + explicit English `Thinking Process:` sections; `false`/`true` remain compatible; code fences (backtick and `~~~`), inline code, structured Markdown and error notices stay untouched |
 | `showTelemetry` | `boolean` | `true` | Controls visibility of the Activity & Telemetry dashboard in the settings card |
 | `providerId` | `string` | `undefined` | *(Deprecated)* Legacy exact provider identifier; maintained for backward compatibility |

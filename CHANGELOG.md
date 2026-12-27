@@ -1,3 +1,22 @@
+## [0.2.32] - 2026-12-27
+
+### Added
+- `sanitizeReasoningStream` opt-in cleaning for `reasoning-delta` and `reasoning` blocks with isolated fence/tag state (#145).
+- `cleanSpecialMarkers` for the DeepSeek template sentinel family and NUL bytes outside fences/inline code (#146).
+- `cleanXmlToolClosers` with per-tag balance for known XML tool tags; HTML remains untouched (#156).
+- `tidySeamWhitespace` (default true) local seam-only whitespace normalization (#157).
+- `stripAbortedDsml` removes unbalanced DSML tail only on abnormal finish (aborted/error/max-tokens/missing finish) (#147).
+
+### Changed
+- Extracted sanitizer into `lib/sanitizer.js`; shared fence helpers in `lib/text-fence.js`; R2 cleaners in `lib/r2-cleaners.js`; `lib/index.js` stays at 233 lines.
+- Telemetry events preserve an optional `channel` field and coalescing keys on it.
+
+### Fixed
+- Audit follow-up: leading seam newlines are trimmed when an artifact is removed at block start; XML tool regex handles self-closing tags and longer names; channel switches flush the opposite buffer in streaming.
+
+### Tests
+- Added `test/r2-features.test.js` covering reasoning-stream isolation, special markers, XML tool closers, seam normalization and aborted DSML.
+
 ## [0.2.31] - 2026-12-27
 
 ### Added

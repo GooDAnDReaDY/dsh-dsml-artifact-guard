@@ -104,6 +104,11 @@ dsh-dsml-artifact-guard:
 | `providers` | `string[]` | `[]` | 目标服务商列表。为空时防护全部服务商 |
 | `customTokens` | `string[]` | `[]` | 附加字面量标记：仅在代码块与行内代码之外移除（每个 2–64 个字符，最多 32 个），例如 `<|im_end|>`、`[TOOL_CALLS]`、`<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | 剥除游离 `</think>` 标签、末端思维标记并修复未闭合思维块 |
+| `sanitizeReasoningStream` | `boolean` | `false` | 同时清洗 `reasoning-delta` 与 `reasoning` block-end，使用独立的围栏/标签状态 |
+| `cleanSpecialMarkers` | `boolean` | `false` | 在代码围栏外清理 DeepSeek 模板哨兵（`<｜begin▁of▁sentence｜>`、`<｜User｜>`、工具哨兵）与 NUL 字节 |
+| `cleanXmlToolClosers` | `boolean` | `false` | 平衡已知 XML 工具标签并清理孤立闭合标签（`</tool_call>`、`</invoke>`、`</parameter>`），保留 HTML |
+| `tidySeamWhitespace` | `boolean` | `true` | 仅在删除伪影的接缝处规范化空格/空行，其余文本逐字节保持不变 |
+| `stripAbortedDsml` | `boolean` | `false` | 异常结束（aborted/error/max-tokens）时清理代码围栏/行内代码外的未闭合 DSML 尾部 |
 | `salvageReasoning` | `boolean \| 'off' \| 'tags' \| 'all'` | `false` (`off`) | 将正文中泄漏的思考迁到 reasoning 通道：`tags` 处理带标签的 `<think>`/`<thought>`/`◁think▷`/`[THINK]`；`all` 额外启用无标签启发式和显式英文 `Thinking Process:` 段落；`false`/`true` 继续兼容；代码围栏（反引号与 `~~~`）、行内代码、Markdown 与错误提示保持原样 |
 | `showTelemetry` | `boolean` | `true` | 是否在设置卡片中显示活动与遥测仪表盘 |
 | `providerId` | `string` | `undefined` | *(已弃用)* 目标服务商标识符；保留用于向后兼容 |

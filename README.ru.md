@@ -104,6 +104,11 @@ dsh-dsml-artifact-guard:
 | `providers` | `string[]` | `[]` | Список разрешённых ID провайдеров. Если пуст — фильтруются все провайдеры |
 | `customTokens` | `string[]` | `[]` | Дополнительные литеральные маркеры, удаляемые вне code fence и inline code (2–64 символа, максимум 32 шт.), например `<|im_end|>`, `[TOOL_CALLS]`, `<|eot_id|>` |
 | `cleanThinkArtifacts` | `boolean` | `false` | Очистка сиротливых `</think>`, концевых маркеров reasoning и починка незакрытых блоков |
+| `sanitizeReasoningStream` | `boolean` | `false` | Дополнительно очищать `reasoning-delta` и `reasoning` block-end с изолированным состоянием fence/тегов |
+| `cleanSpecialMarkers` | `boolean` | `false` | Удалять шаблонные маркеры DeepSeek (`<｜begin▁of▁sentence｜>`, `<｜User｜>`, tool-маркеры) и NUL вне fence/inline |
+| `cleanXmlToolClosers` | `boolean` | `false` | Удалять сиротские XML tool-закрывашки (`</tool_call>`, `</invoke>`, `</parameter>`), сохраняя парные примеры и HTML |
+| `tidySeamWhitespace` | `boolean` | `true` | Нормализовать пробелы/пустые строки только на швах удалённых артефактов; остальной текст не менять |
+| `stripAbortedDsml` | `boolean` | `false` | При аварийном завершении (aborted/error/max-tokens) удалять незакрытый DSML-хвост вне fence/inline |
 | `salvageReasoning` | `boolean \| 'off' \| 'tags' \| 'all'` | `false` (`off`) | Переносит утёкшие рассуждения из канала ответа в reasoning-блок: `tags` — только тегированные `<think>`/`<thought>`/`◁think▷`/`[THINK]`; `all` — теги + голые эвристики + явные английские секции `Thinking Process:`; `false`/`true` сохранены для совместимости; code fence (backtick и `~~~`), inline code, Markdown и ошибки не затрагиваются |
 | `showTelemetry` | `boolean` | `true` | Отображение дашборда Activity & Telemetry в карточке настроек |
 | `providerId` | `string` | `undefined` | *(Устарело)* Идентификатор целевого провайдера; сохранено для обратной совместимости |
