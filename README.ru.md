@@ -75,7 +75,7 @@ dsh plugin --profile web add @goodandready/dsh-dsml-artifact-guard
 ## ✅ Требования
 
 - Node.js 20 или новее.
-- DeepSeek Harness `>=0.1.7 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0` с синхронным хуком `llm/stream` и поддержкой SettingsForms.
+- DeepSeek Harness `>=0.1.7 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0` с синхронным хуком `llm/stream` и поддержкой SettingsForms.
 
 ---
 

@@ -1,13 +1,13 @@
 {
   "name": "@goodandready/dsh-dsml-artifact-guard",
-  "version": "0.2.29",
+  "version": "0.2.30",
   "description": "Sanitizes leaked DeepSeek DSML closing tags and reasoning artifacts from model text streams",
   "type": "module",
   "main": "lib/index.js",
   "license": "MIT",
   "engines": {
     "node": ">=20.0.0",
-    "dsh": ">=0.1.7 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+    "dsh": ">=0.1.7 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0"
   },
   "repository": {
     "type": "git",
