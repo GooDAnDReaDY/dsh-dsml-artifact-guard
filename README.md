@@ -106,6 +106,8 @@ dsh-dsml-artifact-guard:
 | `tokenPresets` | `string[]` | `[]` | Built-in literal token presets (`qwen-chatml`, `llama3`, `mistral`, `gemma`, `glm`, `harmony`); unknown ignored, user tokens take priority, cap 32 |
 | `salvageToolCalls` | `boolean` | `false` | Convert valid leaked DSML invoke or `<tool_call>` JSON blocks to native tool-call chunks; malformed/truncated >64 KiB or fenced calls stay text |
 | `excludePurposes` | `string[]` | `[]` | Skip requests with matching `o.purpose` (e.g. compaction, session-title) with zero buffering; counted as auxiliarySessions |
+| `rules` | `object[]` | `[]` | First-match per-provider/model overrides (`mode`, `cleanThinkArtifacts`, `salvageReasoning`, tokens); global disabled always wins |
+| `maxHoldMs` | `number` | `0` | Anti-stall: flush safe held text after idle timeout (0 disables timers) |
 | `suppressEmptyCleanedBlocks` | `boolean` | `false` | Suppress a text block that became empty after cleaning when reasoning/tool-call blocks exist; detect `empty-after-sanitize` |
 | `cleanThinkArtifacts` | `boolean` | `false` | Strips orphan `</think>` tags, removes trailing reasoning markers, and heals unclosed reasoning blocks |
 | `sanitizeReasoningStream` | `boolean` | `false` | Also sanitize `reasoning-delta` and `reasoning` block-end using an isolated fence/tag state |

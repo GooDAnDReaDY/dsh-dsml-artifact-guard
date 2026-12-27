@@ -1,3 +1,17 @@
+## [0.2.34] - 2026-12-27
+
+### Added
+- `rules` per-provider/model first-match overrides with `resolveEffectiveConfig`, global disabled priority and fail-safe pattern matching (#144).
+- Live config validation warnings in UI/JSON plus trusted `GET/HEAD /health` endpoint without network calls (#154).
+- Trusted `POST /dry-run` endpoint (64 KiB, `x-dsh-plugin-dryrun`, no telemetry side effects) and collapsible UI sandbox (#143).
+- `maxHoldMs` anti-stall flushing in sanitize, reasoning/naked salvage with timer cleanup (#161).
+
+### Fixed
+- Audit follow-up: rule token lists normalize comma strings; aborted /dry-run request bodies map to 400 instead of 413; client line-count fact synced.
+
+### Tests
+- Added `test/r4-features.test.js`.
+
 ## [0.2.33] - 2026-12-27
 
 ### Added

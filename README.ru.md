@@ -106,6 +106,8 @@ dsh-dsml-artifact-guard:
 | `tokenPresets` | `string[]` | `[]` | Встроенные пресеты (`qwen-chatml`, `llama3`, `mistral`, `gemma`, `glm`, `harmony`); неизвестные игнорируются, пользовательские токены приоритетны, максимум 32 |
 | `salvageToolCalls` | `boolean` | `false` | Конвертирует валидные утёкшие DSML invoke и `<tool_call>` JSON в нативные tool-call блоки; битые/оборванные/больше 64KiB/в fence остаются текстом |
 | `excludePurposes` | `string[]` | `[]` | Пропуск запросов с указанным `o.purpose` (например compaction, session-title) без буферизации; учитываются как auxiliarySessions |
+| `rules` | `object[]` | `[]` | First-match overrides по provider/model (`mode`, `cleanThinkArtifacts`, `salvageReasoning`, токены); глобальный disabled всегда приоритетен |
+| `maxHoldMs` | `number` | `0` | Anti-stall: безопасный сброс удержанного текста по таймауту молчания (0 отключает) |
 | `suppressEmptyCleanedBlocks` | `boolean` | `false` | Подавлять text-блок, ставший пустым после очистки, при наличии reasoning/tool-call блоков |
 | `cleanThinkArtifacts` | `boolean` | `false` | Очистка сиротливых `</think>`, концевых маркеров reasoning и починка незакрытых блоков |
 | `sanitizeReasoningStream` | `boolean` | `false` | Дополнительно очищать `reasoning-delta` и `reasoning` block-end с изолированным состоянием fence/тегов |

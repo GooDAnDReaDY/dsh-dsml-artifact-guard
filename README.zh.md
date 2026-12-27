@@ -106,6 +106,8 @@ dsh-dsml-artifact-guard:
 | `tokenPresets` | `string[]` | `[]` | 内置字面量预设（`qwen-chatml`、`llama3`、`mistral`、`gemma`、`glm`、`harmony`）；未知 ID 忽略，用户标记优先，上限 32 |
 | `salvageToolCalls` | `boolean` | `false` | 将有效的泄漏 DSML invoke 或 `<tool_call>` JSON 转为原生 tool-call 块；非法/截断/>64KiB/围栏内保留为文本 |
 | `excludePurposes` | `string[]` | `[]` | 按 `o.purpose` 零缓冲跳过请求（如 compaction、session-title），并计入 auxiliarySessions |
+| `rules` | `object[]` | `[]` | 按 provider/model 首个匹配覆盖（`mode`、`cleanThinkArtifacts`、`salvageReasoning`、标记）；全局 disabled 始终优先 |
+| `maxHoldMs` | `number` | `0` | 防卡顿：空闲超时后安全释放已缓冲文本（0 禁用定时器） |
 | `suppressEmptyCleanedBlocks` | `boolean` | `false` | 存在 reasoning/tool-call 块时，抑制清洗后为空的文本块并计入 empty-after-sanitize |
 | `cleanThinkArtifacts` | `boolean` | `false` | 剥除游离 `</think>` 标签、末端思维标记并修复未闭合思维块 |
 | `sanitizeReasoningStream` | `boolean` | `false` | 同时清洗 `reasoning-delta` 与 `reasoning` block-end，使用独立的围栏/标签状态 |
