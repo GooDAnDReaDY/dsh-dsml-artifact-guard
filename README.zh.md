@@ -103,6 +103,10 @@ dsh-dsml-artifact-guard:
 | `modelPattern` | `string` | `"deepseek"` | 不区分大小写的模型正则匹配式（默认：`"deepseek"`）；超过 128 个字符的匹配式按完整字面量子串比较 |
 | `providers` | `string[]` | `[]` | 目标服务商列表。为空时防护全部服务商 |
 | `customTokens` | `string[]` | `[]` | 附加字面量标记：仅在代码块与行内代码之外移除（每个 2–64 个字符，最多 32 个），例如 `<|im_end|>`、`[TOOL_CALLS]`、`<|eot_id|>` |
+| `tokenPresets` | `string[]` | `[]` | 内置字面量预设（`qwen-chatml`、`llama3`、`mistral`、`gemma`、`glm`、`harmony`）；未知 ID 忽略，用户标记优先，上限 32 |
+| `salvageToolCalls` | `boolean` | `false` | 将有效的泄漏 DSML invoke 或 `<tool_call>` JSON 转为原生 tool-call 块；非法/截断/>64KiB/围栏内保留为文本 |
+| `excludePurposes` | `string[]` | `[]` | 按 `o.purpose` 零缓冲跳过请求（如 compaction、session-title），并计入 auxiliarySessions |
+| `suppressEmptyCleanedBlocks` | `boolean` | `false` | 存在 reasoning/tool-call 块时，抑制清洗后为空的文本块并计入 empty-after-sanitize |
 | `cleanThinkArtifacts` | `boolean` | `false` | 剥除游离 `</think>` 标签、末端思维标记并修复未闭合思维块 |
 | `sanitizeReasoningStream` | `boolean` | `false` | 同时清洗 `reasoning-delta` 与 `reasoning` block-end，使用独立的围栏/标签状态 |
 | `cleanSpecialMarkers` | `boolean` | `false` | 在代码围栏外清理 DeepSeek 模板哨兵（`<｜begin▁of▁sentence｜>`、`<｜User｜>`、工具哨兵）与 NUL 字节 |

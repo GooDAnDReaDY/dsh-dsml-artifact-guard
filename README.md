@@ -103,6 +103,10 @@ dsh-dsml-artifact-guard:
 | `modelPattern` | `string` | `"deepseek"` | Case-insensitive RegExp matched against model IDs (e.g. `deepseek`, `deepseek-v4.*`, `deepseek/.*`); patterns longer than 128 characters are compared in full as literal substrings |
 | `providers` | `string[]` | `[]` | Optional list of provider IDs. When empty, guards all providers |
 | `customTokens` | `string[]` | `[]` | Additional literal tokens stripped from text outside code fences and inline code (2–64 characters each, max 32 tokens), e.g. `<|im_end|>`, `[TOOL_CALLS]`, `<|eot_id|>` |
+| `tokenPresets` | `string[]` | `[]` | Built-in literal token presets (`qwen-chatml`, `llama3`, `mistral`, `gemma`, `glm`, `harmony`); unknown ignored, user tokens take priority, cap 32 |
+| `salvageToolCalls` | `boolean` | `false` | Convert valid leaked DSML invoke or `<tool_call>` JSON blocks to native tool-call chunks; malformed/truncated >64 KiB or fenced calls stay text |
+| `excludePurposes` | `string[]` | `[]` | Skip requests with matching `o.purpose` (e.g. compaction, session-title) with zero buffering; counted as auxiliarySessions |
+| `suppressEmptyCleanedBlocks` | `boolean` | `false` | Suppress a text block that became empty after cleaning when reasoning/tool-call blocks exist; detect `empty-after-sanitize` |
 | `cleanThinkArtifacts` | `boolean` | `false` | Strips orphan `</think>` tags, removes trailing reasoning markers, and heals unclosed reasoning blocks |
 | `sanitizeReasoningStream` | `boolean` | `false` | Also sanitize `reasoning-delta` and `reasoning` block-end using an isolated fence/tag state |
 | `cleanSpecialMarkers` | `boolean` | `false` | Strip DeepSeek template sentinels (`<｜begin▁of▁sentence｜>`, `<｜User｜>`, tool sentinels) and NUL bytes outside fences |

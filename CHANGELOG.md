@@ -1,3 +1,17 @@
+## [0.2.33] - 2026-12-27
+
+### Added
+- `tokenPresets` built-in literal token sets with user-token priority, validation and 32-token cap (#140).
+- `salvageToolCalls` parses valid DSML invokes and `<tool_call>` JSON into native tool-call chunks with strict fail-open and audit mode (#142).
+- `excludePurposes` skips requests by `o.purpose` with zero buffering and separates `auxiliarySessions` telemetry (#153).
+- `empty-after-sanitize` detection, `emptyResponses` counter and opt-in `suppressEmptyCleanedBlocks` for degenerate text blocks (#149).
+
+### Fixed
+- Audit follow-up: empty cleaned text blocks are deferred until stream end when no meaningful block preceded them, so a following reasoning/tool-call block still suppresses the block; doc line-count corrected.
+
+### Tests
+- Added `test/r3-features.test.js` (including delayed suppression regression).
+
 ## [0.2.32] - 2026-12-27
 
 ### Added

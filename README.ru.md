@@ -103,6 +103,10 @@ dsh-dsml-artifact-guard:
 | `modelPattern` | `string` | `"deepseek"` | Case-insensitive регулярное выражение для фильтрации моделей (например, `deepseek`, `deepseek-v4.*`); паттерны длиннее 128 символов сравниваются целиком как литеральные подстроки |
 | `providers` | `string[]` | `[]` | Список разрешённых ID провайдеров. Если пуст — фильтруются все провайдеры |
 | `customTokens` | `string[]` | `[]` | Дополнительные литеральные маркеры, удаляемые вне code fence и inline code (2–64 символа, максимум 32 шт.), например `<|im_end|>`, `[TOOL_CALLS]`, `<|eot_id|>` |
+| `tokenPresets` | `string[]` | `[]` | Встроенные пресеты (`qwen-chatml`, `llama3`, `mistral`, `gemma`, `glm`, `harmony`); неизвестные игнорируются, пользовательские токены приоритетны, максимум 32 |
+| `salvageToolCalls` | `boolean` | `false` | Конвертирует валидные утёкшие DSML invoke и `<tool_call>` JSON в нативные tool-call блоки; битые/оборванные/больше 64KiB/в fence остаются текстом |
+| `excludePurposes` | `string[]` | `[]` | Пропуск запросов с указанным `o.purpose` (например compaction, session-title) без буферизации; учитываются как auxiliarySessions |
+| `suppressEmptyCleanedBlocks` | `boolean` | `false` | Подавлять text-блок, ставший пустым после очистки, при наличии reasoning/tool-call блоков |
 | `cleanThinkArtifacts` | `boolean` | `false` | Очистка сиротливых `</think>`, концевых маркеров reasoning и починка незакрытых блоков |
 | `sanitizeReasoningStream` | `boolean` | `false` | Дополнительно очищать `reasoning-delta` и `reasoning` block-end с изолированным состоянием fence/тегов |
 | `cleanSpecialMarkers` | `boolean` | `false` | Удалять шаблонные маркеры DeepSeek (`<｜begin▁of▁sentence｜>`, `<｜User｜>`, tool-маркеры) и NUL вне fence/inline |
