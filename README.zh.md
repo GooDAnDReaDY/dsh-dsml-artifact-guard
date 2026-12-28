@@ -155,3 +155,9 @@ npm run check
 ## 📄 开源许可证
 
 MIT © [GooDAnDReaDY](https://github.com/GooDAnDReaDY)
+
+## 监控与诊断
+- `GET /api/dsh-dsml-artifact-guard/metrics` — Prometheus/OpenMetrics 文本格式；`GET /api/dsh-dsml-artifact-guard/health` — 无外部请求的健康检查。
+- `GET /api/dsh-dsml-artifact-guard/stats/stream` — SSE 实时遥测流，UI 在失败时回退轮询。
+- Opt-in `POST/GET /api/dsh-dsml-artifact-guard/capture` — 内存中的匿名化流骨架（最多 3 个，TTL 5 分钟）。
+- `npm run bench` — 4 个合成基准场景；`DSH_LLM_PATH=/path/to/@deepseek-ai/dsh-llm npm test` 启用真实核心契约测试。

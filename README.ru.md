@@ -155,3 +155,9 @@ npm run check
 ## 📄 Лицензия
 
 MIT © [GooDAnDReaDY](https://github.com/GooDAnDReaDY)
+
+## Мониторинг и диагностика
+- `GET /api/dsh-dsml-artifact-guard/metrics` — формат Prometheus/OpenMetrics; `GET /api/dsh-dsml-artifact-guard/health` — health без внешних запросов.
+- `GET /api/dsh-dsml-artifact-guard/stats/stream` — SSE-поток телеметрии с fallback на polling в UI.
+- Opt-in `POST/GET /api/dsh-dsml-artifact-guard/capture` — анонимизированные скелеты стримов в памяти (до 3, TTL 5 минут).
+- `npm run bench` — 4 синтетических профиля; `DSH_LLM_PATH=/path/to/@deepseek-ai/dsh-llm npm test` включает контрактный тест с реальным ядром.

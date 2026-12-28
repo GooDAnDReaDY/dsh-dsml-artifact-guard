@@ -1,3 +1,21 @@
+## [0.2.36] - 2026-12-27
+
+### Added
+- SSE telemetry stream `/stats/stream` with 250ms throttling, heartbeat, request/dispose cleanup and EventSource UI with visibility pause + polling fallback (#150).
+- Prometheus/OpenMetrics `/metrics` endpoint with label escaping and per-type detected counters (#163).
+- Opt-in anonymized capture recorder `/capture` with LRU ring (3 skeletons), 500 chunk/128 KiB caps, 5-minute TTL, loopback+CSRF control and `anonymizeChunk` privacy guarantees (#164).
+- `scripts/bench.js` + `npm run bench` with 4 profiles; cached fence/inline indexing for O(log R) queries (#151).
+- Real `@deepseek-ai/dsh-llm` contract test suite with dynamic resolution and clean skip in isolated CI (#162).
+
+### Fixed
+- Tool-call block `arguments` emitted as raw JSON string to match core `ToolCallBlock`; contract test validates it.
+
+### Fixed
+- Audit follow-up: benchmark p50 column reports actual p50; SSE refuses subscription/heartbeat if the initial snapshot write already closed the connection.
+
+### Tests
+- Added `test/r6-features.test.js` and `test/dsh-core-contract.test.mjs`.
+
 ## [0.2.35] - 2026-12-27
 
 ### Added
