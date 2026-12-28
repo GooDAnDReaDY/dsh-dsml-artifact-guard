@@ -131,13 +131,6 @@ dsh-dsml-artifact-guard:
 | `GET` | `/api/dsh-dsml-artifact-guard/update` | Web UI / Localhost | Получение статуса версии и проверки обновлений |
 | `POST` | `/api/dsh-dsml-artifact-guard/update` | Loopback & Same-Origin | Запуск автоматического обновления пакета через DSH CLI |
 
----
-
-## 🖼️ Визуальная верификация
-
-![DSML Artifact Guard Settings Card](media/visual-verification.png)
-
-Карточка настроек отображает текущий статус защиты, выбор режима, живой дашборд телеметрии с историей инцидентов, доступные элементы управления и автообновление в один клик.
 
 ---
 

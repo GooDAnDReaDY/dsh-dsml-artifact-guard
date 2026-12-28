@@ -131,13 +131,6 @@ dsh-dsml-artifact-guard:
 | `GET` | `/api/dsh-dsml-artifact-guard/update` | Web UI / Localhost | 检查当前版本与最新版本状态 |
 | `POST` | `/api/dsh-dsml-artifact-guard/update` | Loopback & Same-Origin | 执行原地热更新 |
 
----
-
-## 🖼️ 视觉验证
-
-![DSML Artifact Guard Settings Card](media/visual-verification.png)
-
-设置卡片提供守卫运行状态、运行模式切换、活动与遥测仪表盘及拦截记录、无障碍表单控件以及一键式就地升级。
 
 ---
 

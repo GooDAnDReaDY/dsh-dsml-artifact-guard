@@ -137,7 +137,7 @@ dsh-dsml-artifact-guard:
 
 ![DSML Artifact Guard Settings Card](media/visual-verification.png)
 
-The settings card provides real-time status of the guard, operating mode controls, live telemetry dashboard with incident history, accessible form inputs, and one-click in-place updates.
+The settings card provides real-time status of the guard, metadata-driven settings (quick profiles, salvage/cleaning options, rules badge, dry-run sandbox, diagnostics), live telemetry and one-click in-place updates/rollback. Screenshot captured from the v0.2.37 settings UI (Light theme).
 
 ---
 

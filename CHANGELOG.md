@@ -1,3 +1,13 @@
+## [0.2.37] - 2026-12-28
+
+### Fixed
+- Full project audit follow-up (#188–#196): sanitizer escapes pre-existing U+E000 before internal seam marking and restores it after tidy (#188); dry-run honors matched `rules` with `matchedBy: 'rule'` and matches `apply()` (#189); `salvageToolCalls` streams safe text immediately with a bounded 64 KiB candidate buffer while preserving fence/inline fail-open (#190); `/capture` masks arbitrary tool-call `id`/`name` as `[id:len]`/`[name:len]` (#191); `deploy.sh verify` checks `/health` and `/metrics` (#195); removed unused `getConfigWarnings` and aligned client warnings with `analyzeConfig` (#196).
+- Refreshed `media/visual-verification.png` for the actual 0.2.37 UI and synchronized DESIGN/architecture/deployment/security/testing docs and plans (#192, #193).
+- Split sanitizer into `lib/sanitizer.js` (streaming orchestration, 362 lines) and `lib/sanitizer-core.js` (sync pipeline/standalone helpers, 486 lines), keeping both below 600 lines (#194).
+
+### Tests
+- Added `test/r7-features.test.js` covering audit fixes #188–#196.
+
 ## [0.2.36] - 2026-12-27
 
 ### Added
